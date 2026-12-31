@@ -1,22 +1,34 @@
-TRINETRA — SIH26189 v10
+CERBERUS — SIH26189 v4
 
 FILES
-- Trinetra.html — single-file frontend prototype.
-- server.mjs — small Node backend for session authentication and the server-side FIR/Groq proxy.
+- Cerberus.html — single-file frontend prototype.
+- server.py — Python backend (no external pip installs required; uses Python stdlib + Pillow + local Tesseract + OpenAI/Groq/Hugging Face APIs).
+- server.mjs — Node.js backend alternative with matching routes.
 
-DEMO STARTUP
-1. Open PowerShell in this folder.
-2. Set the Groq key outside the source file:
-   $env:GROQ_API_KEY='server-side-key-only'
-   # Optional model override:
-   # $env:GROQ_MODEL='openai/gpt-oss-120b'
-3. Run: node server.mjs
+DEMO STARTUP (Linux / macOS — Python backend, recommended)
+1. Open a terminal in this folder.
+2. Set your API keys outside the source file (FREE keys first, no card needed):
+   export GEMINI_API_KEY='your-free-gemini-key'    # Free Vision (aistudio.google.com/apikey -> gemini-2.5-flash)
+   export OPENROUTER_API_KEY='your-free-or-key'    # Free Vision (openrouter.ai/keys -> openrouter/free)
+   export GROQ_API_KEY='your-free-groq-key'        # Free Community Voice (console.groq.com/keys -> openai/gpt-oss-120b)
+   # Optional paid / card-verified providers:
+   # export OPENAI_API_KEY='sk-...'
+   # export HF_TOKEN='hf_...'
+3. Run: python3 server.py
 4. Open: http://127.0.0.1:4183/
+
+Optional Python ALPR/OCR upgrades (if you want dedicated deep-learning plate models beyond built-in Tesseract + Pillow):
+   pip install fast-alpr easyocr
+
+DEMO STARTUP (Node.js alternative)
+1. export GROQ_API_KEY='...' OPENAI_API_KEY='...' HF_TOKEN='...'
+2. Run: node server.mjs
+3. Open: http://127.0.0.1:4183/
 
 Run through server.mjs for Community Voice AI drafting. Direct file mode is retained only as a limited local demo fallback and cannot call the same-origin API.
 
 FEATURES
-- Civilian access opens directly with no civilian login and no citizen ID. The three role cards remain visible for the Trinetra “3” visual design; clicking Civilian enters the anonymous portal immediately. Each report receives a generated anonymous mixed-case session number containing letters, digits and safe special characters; save it to check the public status list. Staff demo credentials remain fixed for convenience: Investigator ID `investigator` / password `1234`; Police ID `police` / password `1234`.
+- Civilian access opens directly with no civilian login and no citizen ID. The three role cards remain visible for the Cerberus “3” visual design; clicking Civilian enters the anonymous portal immediately. Each report receives a generated anonymous mixed-case session number containing letters, digits and safe special characters; save it to check the public status list. Staff demo credentials remain fixed for convenience: Investigator ID `investigator` / password `1234`; Police ID `police` / password `1234`.
 - Civilian Helplines & Support directory with 24 searchable India/Maharashtra/Pune emergency, women/children, cyber/legal, health, disaster, transport and public-service entries, official-source links, and device call actions.
 - Civilian anonymous report flow with optional local FIR draft and secure server-side Groq FIR generation.
 - Civilian anonymous report flow with a public grievance-status list. The public view shows only the generated session number, category, area and workflow status; it does not show citizen IDs, full grievance text, or original evidence.

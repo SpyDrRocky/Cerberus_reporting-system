@@ -1,4 +1,13 @@
-# Trinetra_reporting-system
-project for SIH(Smart India Hackathon), made with strawberry browser, feel free to take the opportunity and develop upon it or fix the countless vibe coded issues
-some issues or bad choices i made was making all of the codebase in html, i couldve used different languages for the maps and the caseboard feature
-crime teritory feature is a work in progress: needs a proper AI ML system for sifting through the news and other sources
+# Cerberus
+
+Public-safety reporting & investigative intelligence prototype for SIH (Smart India Hackathon) — **Cerberus** (v4).
+
+## Files
+- `Cerberus.html` — single-file frontend prototype (Civilian, Investigator, and Police portals + Drag & Drop Visual Evidence Lab).
+- `server.py` — Python backend (stdlib + Pillow + local Tesseract OCR + OpenAI / Gemini / OpenRouter / Hugging Face / Groq API proxy).
+- `server.mjs` — Node.js backend alternative with matching API routes.
+- `README.txt` — detailed feature overview and Linux/Windows startup guide.
+
+## Notes
+Feel free to build upon it or refactor the single-file HTML into separate frontend modules.
+The Crime/Faction Territory feature is a synthetic WIP demonstration; live news/source ingestion would require a dedicated AI/ML pipeline.
